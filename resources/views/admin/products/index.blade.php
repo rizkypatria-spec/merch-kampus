@@ -22,10 +22,9 @@
                 <button class="btn btn-outline-brand">Terapkan</button>
             </form>
 
-            {{-- KELAS: tombol ini akan mengarah ke route admin.products.create --}}
-            <button class="btn btn-brand" type="button" disabled title="Dibuat pada praktikum CRUD">
-                <i class="bi bi-plus-lg me-1"></i>Tambah produk
-            </button>
+                <a href="{{ route('admin.products.create') }}" class="btn btn-brand">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah produk
+                </a>
         </div>
 
         <div class="table-responsive">
@@ -59,9 +58,14 @@
                             <td><span class="me-2">{{ $product->stock }}</span><x-stock-badge :stock="$product->stock" /></td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('shop.show', $product->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Lihat di situs"><i class="bi bi-eye"></i></a>
-                                {{-- KELAS: Ubah dan Hapus dibuat pada praktikum CRUD --}}
-                                <button class="btn btn-sm btn-outline-secondary" type="button" disabled title="Dibuat pada praktikum CRUD"><i class="bi bi-pencil"></i></button>
-                                <button class="btn btn-sm btn-outline-danger" type="button" disabled title="Dibuat pada praktikum CRUD"><i class="bi bi-trash"></i></button>
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-secondary" title="Ubah">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form method="POST" action="{{ route('admin.products.destroy', $product) }}" class="d-inline" onsubmit="return confirm('Hapus {{ $product->name }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" title="Hapus"><i class="bi bi-trash"></i></button>
+                                </form>
                             </td>
                         </tr>
                     @empty

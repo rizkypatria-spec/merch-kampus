@@ -3,6 +3,13 @@
 @section('title', 'Beranda')
 
 @section('content')
+{{-- Banner Cuaca Kampus --}}
+@if (!empty($cuaca))
+<div class="alert alert-info text-center mb-0 rounded-0 border-0 py-2">
+    <i class="bi bi-cloud-sun me-1"></i> Cuaca Kampus Saat Ini: <strong>{{ $cuaca['temperature_2m'] }}°C</strong> (Kode Cuaca: {{ $cuaca['weather_code'] }})
+</div>
+@endif
+
 {{-- Hero --}}
 <section class="hero py-5">
     <div class="container py-4 py-lg-5 position-relative" style="z-index:1">

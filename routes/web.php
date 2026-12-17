@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PesananController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,5 +38,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Saat ini hanya Read. Pada praktikum CRUD, baris di bawah diganti dengan:
     // Route::resource('products', AdminProductController::class)->except('show');
-    Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
+    Route::resource('products', AdminProductController::class)->except('show');
 });
+
+Route::get('/pesan', [PesananController::class, 'create']);
+Route::get('/pesan/kota/{id}', [PesananController::class, 'kota']);
